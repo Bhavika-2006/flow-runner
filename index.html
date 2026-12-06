@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Event queue · Retries</p>
+      <h1>Flow Runner</h1>
+      <p class="intro">Build a chain of steps, send a signup, and see what happens when services fail. Nothing is really sent.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>1. Your workflow</h2>
+        <p class="trigger">When someone signs up...</p>
+        <ol id="steps"></ol>
+        <div class="row">
+          <select id="kind" aria-label="Kind of step"></select>
+          <button id="add" type="button" class="ghost">Add step</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. Send a signup</h2>
+        <form id="form">
+          <label>Name <input id="name" value="Mira" required maxlength="30"></label>
+          <label>Email <input id="email" type="email" value="mira@example.com" required maxlength="60"></label>
+          <div class="row">
+            <button type="submit">Send signup</button>
+            <button id="burst" type="button" class="ghost">Send 5</button>
+          </div>
+        </form>
+        <label>Services fail <b id="failure-value"></b><input id="failure" type="range" min="0" max="100" step="5" value="35"></label>
+        <label>Jobs delivered twice <b id="duplicate-value"></b><input id="duplicate" type="range" min="0" max="100" step="5" value="20"></label>
+        <p id="message" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Runs</h2>
+      <ul id="runs"></ul>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Activity</h2>
+        <ul id="log"></ul>
+      </section>
+      <section class="panel">
+        <h2>Pretend outbox</h2>
+        <ul id="outbox"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="flow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
